@@ -1,0 +1,59 @@
+name: Deploy Core API
+
+on:
+    push:
+        branches: [main]
+        paths:
+            - "web/core-api/**"
+            - "shared/**"
+            - "package.json"
+            - "package-lock.json"
+
+jobs:
+    deploy:
+        runs-on: ubuntu-latest
+        steps:
+            - uses: actions/checkout@v4
+
+            - name: Setup SSH
+              uses: webfactory/ssh-agent@v0.9.0
+              with:
+                  ssh-private-key: ${{ secrets.SSH_PRIVATE_KEY }}
+
+            - name: Add host to known hosts
+              run: |
+                  mkdir -p ~/.ssh
+                  ssh-keyscan -H ${{ secrets.VPS_HOST }} >> ~/.ssh/known_hosts
+
+            - name: Sync files
+              run: |
+                  rsync -avz --delete \
+                    --exclude 'node_modules' \
+                    --exclude '.git' \
+                    --exclude '.env' \
+                    --exclude '.env.production' \
+                    web/core-api/ \
+                    ${{ secrets.VPS_USER }}@${{ secrets.VPS_HOST }}:/srv/apps/__PROJECT_NAME__/web/core-api/
+
+                  rsync -avz --delete \
+                    --exclude 'node_modules' \
+                    --exclude '.git' \
+                    shared/ \
+                    ${{ secrets.VPS_USER }}@${{ secrets.VPS_HOST }}:/srv/apps/__PROJECT_NAME__/shared/
+
+                  rsync -avz \
+                    package.json package-lock.json .nvmrc \
+                    ${{ secrets.VPS_USER }}@${{ secrets.VPS_HOST }}:/srv/apps/__PROJECT_NAME__/
+
+            - name: Deploy with Docker Compose
+              run: |
+                  ssh ${{ secrets.VPS_USER }}@${{ secrets.VPS_HOST }} "
+                    cd /srv/apps/__PROJECT_NAME__/web/core-api
+
+                    # Write secrets to .env.production
+                    cat > .env.production << 'ENVEOF'
+                    ${{ vars.CORE_API_ENV }}
+                    ENVEOF
+
+                    docker compose -f docker-compose.production.yml up -d --build
+                  "

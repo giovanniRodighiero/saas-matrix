@@ -1,0 +1,19 @@
+services:
+    api:
+        build:
+            context: ../../
+            dockerfile: web/core-api/Dockerfile
+        ports:
+            - "3000:3000"
+        env_file:
+            - .env
+        depends_on:
+            postgres:
+                condition: service_started
+        networks:
+            - app-network
+
+networks:
+    app-network:
+        external: true
+        name: __PROJECT_NAME__-network

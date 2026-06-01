@@ -1,0 +1,30 @@
+{
+  "ignorePatterns": [
+    ".agents/**",
+    ".husky/**",
+    "infra/**",
+    "ideas/**",
+    "**/dist/**",
+    "**/build/**"
+  ],
+  "sortTailwindcss": {
+    "functions": ["clsx", "cn"],
+    "stylesheet": "web/end-user/src/index.css"
+  },
+  "sortImports": {
+    "internalPattern": ["~", "~/", "@/", "#"],
+    "customGroups": [
+      {
+        "groupName": "acme",
+        "elementNamePattern": ["@acme/**"]
+      }
+    ],
+    "groups": [
+      ["type-import"],
+      ["acme", "value-builtin", "value-external"],
+      "value-internal",
+      ["value-parent", "value-sibling", "value-index"],
+      "unknown"
+    ]
+  }
+}

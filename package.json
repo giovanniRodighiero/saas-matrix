@@ -1,0 +1,30 @@
+{
+    "name": "__PROJECT_NAME__",
+    "private": true,
+    "workspaces": [
+        "shared",
+        "web/*"
+    ],
+    "scripts": {
+        "dev": "concurrently -n api,web -c blue,green \"npm run dev -w @acme/core-api\" \"npm run dev -w end-user\"",
+        "lint": "oxlint .",
+        "lint:fix": "oxlint --fix .",
+        "format": "oxfmt --check .",
+        "format:fix": "oxfmt .",
+        "prepare": "husky"
+    },
+    "devDependencies": {
+        "concurrently": "^9.2.1",
+        "husky": "^9.1.7",
+        "lint-staged": "^17.0.2",
+        "oxfmt": "^0.48.0",
+        "oxlint": "^1.62.0"
+    },
+    "lint-staged": {
+        "*,!.github/**": "oxfmt",
+        "*.{js,jsx,ts,tsx,mjs,cjs,css}": "oxlint --fix"
+    },
+    "engines": {
+        "node": ">=22.19.0"
+    }
+}

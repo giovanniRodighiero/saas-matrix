@@ -1,0 +1,32 @@
+{
+  "name": "@acme/core-api",
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "node --experimental-strip-types --watch app.ts",
+    "start": "node --experimental-strip-types app.ts",
+    "typecheck": "tsc --noEmit",
+    "migrate:up": "node-pg-migrate --config scripts/node-pg-migrate.mjs up",
+    "migrate:down": "node-pg-migrate --config scripts/node-pg-migrate.mjs down",
+    "migrate:create": "node-pg-migrate --config scripts/node-pg-migrate.mjs create",
+    "seed": "node --experimental-strip-types scripts/seed.ts"
+  },
+  "dependencies": {
+    "@fastify/cors": "^11.2.0",
+    "@fastify/postgres": "^6.0.2",
+    "@acme/shared": "*",
+    "@sinclair/typebox": "^0.34.0",
+    "dotenv": "^16.0.0",
+    "env-schema": "^6.0.0",
+    "fastify": "^5.7.0",
+    "node-pg-migrate": "^8.0.4",
+    "pg": "^8.20.0"
+  },
+  "devDependencies": {
+    "@types/pg": "^8.20.0",
+    "typescript": "^5.5.4"
+  },
+  "engines": {
+    "node": ">=22.19.0"
+  }
+}

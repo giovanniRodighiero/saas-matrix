@@ -1,0 +1,13 @@
+{
+  "app": {
+    "loading": "Loading...",
+    "errorHeading": "Something went wrong",
+    "metaDescription": "__PROJECT_NAME__"
+  },
+  "example": {
+    "title": "Example Feature"
+  },
+  "nav": {
+    "home": "Home"
+  }
+}
